@@ -1,4 +1,7 @@
 from pwdlib import PasswordHash
+import jwt
+from app.config import settings
+from datetime import datetime, timezone, timedelta
 
 password_hash = PasswordHash.recommended()
 def hash_password(password: str)-> str:
@@ -7,3 +10,9 @@ def hash_password(password: str)-> str:
 
 def verify_password(plain_password:str, hashed_password:str):
     return password_hash.verify(plain_password, hashed_password)
+
+
+def create_access_token(user_id:int)-> str:
+    expire = datetime.now(timezone.utc)+ timedelta(minutes= settings.access_token_expire_minutes)
+    payload = {"sub": str(user_id), "exp": expire}
+    return jwt.encode(payload, settings.secret_key, algorithm= settings.algorithm)
