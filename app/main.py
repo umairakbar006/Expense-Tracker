@@ -2,8 +2,10 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import text
 from app.database import get_db
 from sqlalchemy.orm import Session
+from app.routers import users
 
 app = FastAPI (title = 'Expense Tracker API')
+app.include_router(users.router)
 
 @app.get ("/health")
 def health (db: Session = Depends(get_db)):
