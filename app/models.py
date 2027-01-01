@@ -6,14 +6,14 @@ from sqlalchemy import DateTime, func
 class User (Base):
     __tablename__ = 'users'
     id = Column (Integer, primary_key= True)
-    email = Column (String, nullable= False)
-    hashed_password = Column (String, nullable= False, unique= True)
-    created_at = Column (DateTime(timezone= True), server_default= func.now())
+    email = Column (String, nullable= False, unique=True)
+    hashed_password = Column (String, nullable= False)
+    created_at = Column (DateTime(timezone= True), server_default= func.now(), nullable= False)
 
 
 
 class category(Base):
-    __tablename__ = 'Categories'
+    __tablename__ = 'categories'
     id = Column (Integer, primary_key= True)
     name = Column (String, nullable= False)
     user_id = Column (Integer, ForeignKey("users.id"), nullable= False)
